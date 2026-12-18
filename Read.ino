@@ -1,3 +1,6 @@
+#define MAXVALUE 1000
+unsigned int sensorValues[7];
+
 void readPrivateF() {
   int i;
   for (i = 0; i < 7; i++) {
