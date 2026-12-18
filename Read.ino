@@ -13,8 +13,8 @@ void readCalibratedF() {
 
   for (int i = 0; i < 7; i++) {
 
-    unsigned int calmin = MIN_SENSOR_F[i];
-    unsigned int calmax = MAX_SENSOR_F[i];
+    unsigned int calmin = MinsensorF[i];
+    unsigned int calmax = MaxsensorF[i];
     unsigned int denominator = calmax - calmin;
 
     long x = 0;
@@ -64,14 +64,14 @@ void displayValueF(int calibrateTime) {
   }
   Serial.println("Calibrated");
   Serial.print("\n");
-  Serial.print("int MAX_SENSOR_F[7] = {");
+  Serial.print("int MaxsensorF[7] = {");
   int i;
   for (i = 0; i < 7; i++) {
     Serial.print(readMax[i]);
     if (i != 6) Serial.print(",");
     else Serial.println("};");
   }
-  Serial.print("int MIN_SENSOR_F[7] = {");
+  Serial.print("int MinsensorF[7] = {");
   for (i = 0; i < 7; i++) {
     Serial.print(readMin[i]);
     if (i != 6) Serial.print(",");
@@ -111,7 +111,7 @@ void monitorSensorF() {
   while (1) {
     readCalibratedF();
 
-    Serial.print("Pos = ");
+    Serial.print(" = ");
     Serial.print(readLineF(220, 50));
     Serial.print("\t");
 
